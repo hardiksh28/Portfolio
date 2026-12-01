@@ -1,6 +1,6 @@
 {
-  "name": "Hardik Sharma — A Film",
-  "description": "A cinematic, scroll-driven 3D portfolio for Hardik Sharma, Full-Stack Developer — each section is a scene the camera flies through, ending in a credits roll and contact form.",
+  "name": "Hardik Sharma \u2014 Portfolio",
+  "description": "Bento-style personal portfolio for Hardik Sharma, full-stack developer: live GitHub contributions, projects (ApplyJi, stash., FocusForge, Todo CLI) and contact, with light and dark themes.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

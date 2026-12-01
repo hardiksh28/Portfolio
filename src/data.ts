@@ -1,78 +1,122 @@
-export const RESUME_DATA = {
+export const PROFILE = {
   name: "Hardik Sharma",
+  first: "Hardik",
   role: "Full-Stack Developer",
+  building: "ApplyJi",
+  previously: "Photography Head at Maverick Club",
+  bio: "B.Tech CS student at JECRC, Jaipur. I ship full-stack products solo, from the database schema and auth to billing and the last pixel.",
   email: "hardik9462@gmail.com",
-  linkedin: "https://www.linkedin.com/in/hardik-sharma-a4293528b",
   github: "https://github.com/hardiksh28",
+  githubUser: "hardiksh28",
+  linkedin: "https://www.linkedin.com/in/hardik-sharma-a4293528b",
   twitter: "https://x.com/hardikhs2806",
-  mobile: "+91-7597524070",
-  summary:
-    "Curious B.Tech Computer Science student who architects and ships full-stack web applications from scratch. I build secure, scalable systems using the MERN stack — complete with JWT authentication, RESTful APIs, and real-time features — driven entirely by self-initiative and a passion for writing production-ready code.",
-  skills: [
-    { category: "Frontend", items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Tailwind CSS"] },
-    { category: "Backend", items: ["Node.js", "Express.js", "REST API Design", "JWT Auth"] },
-    { category: "Database", items: ["MongoDB (Mongoose)", "JSON-based Persistence"] },
-    { category: "Tooling", items: ["Git", "GitHub", "npm", "Postman", "Commander.js"] },
-  ],
-  projects: [
-    {
-      title: "ApplyJi",
-      tech: "Next.js 14, Supabase, PostgreSQL, Claude AI, Chrome Extension, Lemon Squeezy",
-      url: "https://applyji.online",
-      description:
-        "A free SaaS job-application tracker built solo from scratch — Kanban dashboard, a Chrome extension, and AI-powered Gmail sync that kills the spreadsheet for good.",
-      highlights: [
-        "Architected a multi-tenant PostgreSQL schema with Row Level Security, soft deletes, audit trails, and pg_cron cleanup on Supabase",
-        "Built a Chrome Manifest V3 extension that flags already-applied jobs across LinkedIn, Indeed, Greenhouse & Lever with one-click save",
-        "Integrated Anthropic Claude for server-side Gmail parsing — auto-detects interviews, offers, and rejections and updates status",
-        "Shipped Lemon Squeezy billing (Merchant of Record) with idempotent webhooks, trials, and automatic US/CA/AU sales tax",
-        "Designed a privacy-first stack: read-only Gmail, email bodies never stored, pgsodium field encryption, GDPR/CCPA deletion",
-      ],
-    },
-    {
-      title: "FocusForge",
-      tech: "React.js, Node.js, Express.js, MongoDB, JWT, Tailwind CSS",
-      url: "https://focus-forge-rose.vercel.app/",
-      description:
-        "A gamified platform that transforms tasks into rewarding 'quests' and enforces focus through an anti-cheat Pomodoro timer.",
-      highlights: [
-        "Full-stack MERN application with JWT-based authentication",
-        "Strict server-side validation for time-tracking",
-        "Optimized MongoDB schema for real-time leaderboard aggregations",
-        "Pixel-perfect UI built from scratch without external component libraries",
-      ],
-    },
-    {
-      title: "Todo CLI",
-      tech: "Node.js, JavaScript, Commander.js, Async File I/O",
-      url: "",
-      description:
-        "A terminal-based task management application with a modular command-driven design.",
-      highlights: [
-        "Modular command-driven architecture with scalable argument parsing",
-        "Optimized JSON state management for reliable task operations",
-        "Storage abstraction layer for future database flexibility",
-        "Maintainable, extensible CLI tool using Node.js core APIs",
-      ],
-    },
-  ],
-  experience: [
-    {
-      role: "Photography Head",
-      org: "Maverick Club, JECRC",
-      date: "2023 - Dec 2025",
-      points: [
-        "Led a team of 20 members across 25+ events",
-        "Built team workflows from scratch—shoot schedules, editing pipelines, and review cycles",
-      ],
-    },
-  ],
-  education: [
-    {
-      degree: "B.Tech Computer Science & Engineering",
-      inst: "Jaipur Engineering College & Research Center (JECRC)",
-      date: "2023 - 2027",
-      marks: "CGPA: 8.0 (expected)",
-    },
-  ],
+  location: "Jaipur, India",
+  avatar: "https://github.com/hardiksh28.png?size=440",
 };
+
+export const TERMINAL_LINES = [
+  "building ApplyJi",
+  "shipping stash.",
+  "open to remote internships",
+  "writing production-ready MERN",
+  "git push origin main",
+];
+
+export const TIMELINE = [
+  { title: "ApplyJi — founder & solo dev", years: "2026 – now" },
+  { title: "stash. — shipped", years: "2026" },
+  { title: "FocusForge — full-stack build", years: "2026" },
+  { title: "Photography Head, Maverick Club", years: "2023 – 2025" },
+  { title: "B.Tech CSE, JECRC", years: "2023 – 2027" },
+  { title: "Todo CLI — Node.js tool", years: "First build" },
+];
+
+export const STASH = {
+  name: "stash.",
+  tagline: "How much can I spend today?",
+  description:
+    "A budgeting app that works like a doodled notebook. It gives you one number: what's safe to spend today, with bills and savings already covered. It runs as an installable app, works offline, and keeps your data on your phone.",
+  url: "https://stash-sigma-bice.vercel.app/",
+  repo: "https://github.com/hardiksh28/Stash",
+  features: ["Safe-to-spend daily", "Reality check", "Offline PWA", "₹ $ € £"],
+};
+
+export type Project = {
+  id: string;
+  title: string;
+  kicker: string;
+  description: string;
+  tech: string[];
+  url?: string;
+  highlights: string[];
+};
+
+export const PROJECTS: Project[] = [
+  {
+    id: "applyji",
+    title: "ApplyJi",
+    kicker: "SaaS · built solo",
+    url: "https://applyji.online",
+    description:
+      "A free job-application tracker that kills the spreadsheet: Kanban board, a Chrome extension, and AI Gmail sync that moves cards for you.",
+    tech: ["Next.js 14", "Supabase", "PostgreSQL", "Claude AI", "Chrome MV3", "Lemon Squeezy"],
+    highlights: [
+      "Multi-tenant Postgres with Row Level Security, audit trails and pg_cron cleanup",
+      "Chrome extension flags already-applied jobs on LinkedIn, Indeed, Greenhouse & Lever",
+      "Claude parses Gmail server-side to detect interviews, offers and rejections",
+      "Idempotent billing webhooks, trials and automatic sales tax",
+    ],
+  },
+  {
+    id: "focusforge",
+    title: "FocusForge",
+    kicker: "MERN · gamified focus",
+    url: "https://focus-forge-rose.vercel.app/",
+    description:
+      "Turns tasks into quests and enforces focus with an anti-cheat Pomodoro timer and live leaderboards.",
+    tech: ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind"],
+    highlights: [
+      "JWT auth with strict server-side validation of tracked time",
+      "MongoDB schema tuned for real-time leaderboard aggregations",
+    ],
+  },
+  {
+    id: "todocli",
+    title: "Todo CLI",
+    kicker: "Node.js · terminal",
+    description:
+      "A command-driven task manager for the terminal with a storage layer that can swap JSON for a database.",
+    tech: ["Node.js", "Commander.js", "Async File I/O"],
+    highlights: ["Modular commands with scalable argument parsing", "Storage abstraction for future databases"],
+  },
+];
+
+export const STEPS = [
+  {
+    n: "01",
+    title: "Find the pain",
+    body: "I start from a real frustration, mine or a user's, and write down the one thing the product must do well.",
+  },
+  {
+    n: "02",
+    title: "Model the data",
+    body: "Schema, auth and security rules come first: Row Level Security, JWT, and validation on the server, never only in the UI.",
+  },
+  {
+    n: "03",
+    title: "Ship the slice",
+    body: "One working path from end to end, deployed early, then polished pixel by pixel without a component library.",
+  },
+  {
+    n: "04",
+    title: "Measure & iterate",
+    body: "Analytics, feedback and quick fixes. Real users decide what gets built next, not my to-do list.",
+  },
+];
+
+export const SKILLS = [
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML / CSS"] },
+  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT Auth", "Webhooks"] },
+  { group: "Data", items: ["PostgreSQL", "Supabase", "MongoDB", "Mongoose"] },
+  { group: "Tooling", items: ["Git", "Vercel", "Postman", "PostHog", "Chrome Extensions", "Claude API"] },
+];

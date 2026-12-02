@@ -15,6 +15,7 @@ import {
   Terminal,
   Wrench,
   Layers,
+  GitPullRequest,
   Send,
 } from "lucide-react";
 import { PROFILE, PROJECTS, SKILLS, STASH, STEPS, TERMINAL_LINES, TIMELINE } from "./data";
@@ -192,14 +193,15 @@ function Intro() {
       )}
       <div className="intro-copy">
         <h1 className="headline rise" style={{ ["--i" as string]: 2 }}>
-          Hi I’m {PROFILE.name} — I’m a {PROFILE.role} building{" "}
-          <a href="https://applyji.online" target="_blank" rel="noreferrer" className="hl-link">
-            {PROFILE.building}
+          Hi, I’m {PROFILE.name}. I build full-stack products, and right now I’m working on{" "}
+          <a href="https://mergemate-teal.vercel.app/" target="_blank" rel="noreferrer" className="hl-link">
+            MergeMate
           </a>
-          .<span className="muted"> Previously {PROFILE.previously}.</span>
+          .<span className="muted"> I also used to run the photo team at Maverick Club.</span>
         </h1>
         <p className="bio rise" style={{ ["--i" as string]: 3 }}>
-          {PROFILE.bio}
+          I’m a CS student at JECRC in Jaipur. I love taking an idea from an empty folder to something people
+          actually use, so I usually end up doing the database, the auth, the payments and the pixels myself.
         </p>
         <div className="intro-row rise" style={{ ["--i" as string]: 4 }}>
           <TerminalPill />
@@ -334,20 +336,20 @@ function GithubCard() {
       </div>
       <div className="gh-stats">
         <div>
-          <div className="gh-num">{view ? view.total.toLocaleString("en-IN") : "—"}</div>
+          <div className="gh-num">{view ? view.total.toLocaleString("en-IN") : "..."}</div>
           <div className="gh-lbl">contributions in the last year</div>
         </div>
         <div className="gh-mini">
           <div>
-            <b>{view ? view.cur : "—"}</b>
+            <b>{view ? view.cur : "..."}</b>
             <span>day streak</span>
           </div>
           <div>
-            <b>{view ? view.best : "—"}</b>
+            <b>{view ? view.best : "..."}</b>
             <span>best streak</span>
           </div>
           <div>
-            <b>{view ? view.active : "—"}</b>
+            <b>{view ? view.active : "..."}</b>
             <span>active days</span>
           </div>
         </div>
@@ -607,18 +609,52 @@ function StepsCard() {
 /* row 3: projects                                                     */
 /* ------------------------------------------------------------------ */
 
-function ProjectLinks({ url, id }: { url?: string; id: string }) {
-  if (!url) return <span className="proj-soon">CLI · run locally</span>;
+function ProjectLinks({ url, repo, id }: { url?: string; repo?: string; id: string }) {
+  if (!url) return <span className="proj-soon">CLI · runs locally</span>;
   return (
-    <a
-      className="btn-solid"
-      href={url}
-      target="_blank"
-      rel="noreferrer"
-      onClick={() => track("project_clicked", { project: id })}
-    >
-      Visit live <ArrowUpRight size={14} />
-    </a>
+    <div className="proj-btns">
+      <a
+        className="btn-solid"
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => track("project_clicked", { project: id })}
+      >
+        Try it live <ArrowUpRight size={14} />
+      </a>
+      {repo && (
+        <a className="btn-ghost" href={repo} target="_blank" rel="noreferrer">
+          <Github size={14} /> Code
+        </a>
+      )}
+    </div>
+  );
+}
+
+function PullRequest() {
+  return (
+    <div className="pr" aria-hidden="true">
+      <div className="pr-head">
+        <GitPullRequest size={15} className="pr-icon" />
+        <span className="pr-title">fix: handle empty config in parser</span>
+        <span className="pr-state">
+          <em className="s1">Draft</em>
+          <em className="s2">Open</em>
+          <em className="s3">Merged</em>
+        </span>
+      </div>
+      <ul className="pr-checks">
+        <li style={{ ["--k" as string]: 0 }}>
+          <Check size={12} /> Follows CONTRIBUTING.md
+        </li>
+        <li style={{ ["--k" as string]: 1 }}>
+          <Check size={12} /> Tests pass
+        </li>
+        <li style={{ ["--k" as string]: 2 }}>
+          <Check size={12} /> You read and approved the diff
+        </li>
+      </ul>
+    </div>
   );
 }
 
@@ -711,7 +747,7 @@ function ProjectCard({ i, p, visual }: { i: number; p: (typeof PROJECTS)[number]
       <div className="proj-visual">{visual}</div>
       <h3 className="proj-title">{p.title}</h3>
       <p className="proj-desc">{p.description}</p>
-      {p.id === "applyji" && (
+      {p.highlights && (
         <ul className="proj-hl">
           {p.highlights.map((h) => (
             <li key={h}>{h}</li>
@@ -726,7 +762,7 @@ function ProjectCard({ i, p, visual }: { i: number; p: (typeof PROJECTS)[number]
         ))}
       </div>
       <div className="proj-foot">
-        <ProjectLinks url={p.url} id={p.id} />
+        <ProjectLinks url={p.url} repo={p.repo} id={p.id} />
       </div>
     </Card>
   );
@@ -738,7 +774,7 @@ function ProjectCard({ i, p, visual }: { i: number; p: (typeof PROJECTS)[number]
 
 function SkillsCard() {
   return (
-    <Card i={14} className="c-skills">
+    <Card i={15} className="c-skills">
       <Chip icon={<Terminal size={13} />}>Toolbox</Chip>
       <div className="skills">
         {SKILLS.map((g) => (
@@ -756,7 +792,7 @@ function SkillsCard() {
       </div>
       <div className="edu">
         <span>B.Tech Computer Science &amp; Engineering · JECRC</span>
-        <span className="muted">2023 – 2027 · CGPA 8.0</span>
+        <span className="muted">2023 - 2027 · CGPA 8.0</span>
       </div>
     </Card>
   );
@@ -775,15 +811,15 @@ function ContactCard() {
     }
   };
   return (
-    <Card i={15} className="c-contact">
+    <Card i={16} className="c-contact">
       <div className="card-head" id="contact">
         <Chip icon={<Send size={13} />}>Say hi</Chip>
         <span className="pill-sm">
-          <span className="live-dot" /> Replies within a day
+          <span className="live-dot" /> I usually reply within a day
         </span>
       </div>
       <h3 className="contact-title">
-        Have an internship, a product idea or a bug that won’t die? <span className="muted">Let’s talk.</span>
+        Got an internship, a product idea or a bug that just won’t go away? <span className="muted">Drop me a message.</span>
       </h3>
       <div className="email-row">
         <a className="btn-solid big" href={`mailto:${PROFILE.email}`} onClick={() => track("email_clicked")}>
@@ -814,7 +850,7 @@ function ContactCard() {
 
 export default function App() {
   const [theme, toggle] = useTheme();
-  const [applyji, focusforge, todocli] = PROJECTS;
+  const [mergemate, applyji, focusforge, todocli] = PROJECTS;
 
   return (
     <div className="page">
@@ -835,12 +871,15 @@ export default function App() {
         </div>
 
         <h2 className="section-label rise" id="work" style={{ ["--i" as string]: 11 }}>
-          Selected work
+          Things I’ve built
         </h2>
         <div className="grid row-3">
-          <ProjectCard i={11} p={applyji} visual={<Kanban />} />
-          <ProjectCard i={12} p={focusforge} visual={<Pomodoro />} />
-          <ProjectCard i={13} p={todocli} visual={<MiniTerm />} />
+          <ProjectCard i={11} p={mergemate} visual={<PullRequest />} />
+          <ProjectCard i={12} p={applyji} visual={<Kanban />} />
+        </div>
+        <div className="grid row-3b">
+          <ProjectCard i={13} p={focusforge} visual={<Pomodoro />} />
+          <ProjectCard i={14} p={todocli} visual={<MiniTerm />} />
         </div>
 
         <div className="grid row-4">
@@ -850,7 +889,7 @@ export default function App() {
       </main>
       <footer className="foot">
         <span>© {new Date().getFullYear()} Hardik Sharma</span>
-        <span className="muted">Designed &amp; built in Jaipur · React + Vite</span>
+        <span className="muted">Made in Jaipur with React and Vite</span>
       </footer>
     </div>
   );

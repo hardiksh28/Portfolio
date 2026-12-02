@@ -1,29 +1,29 @@
 # hardiksharma.in
 
-Personal portfolio of **Hardik Sharma**, a full-stack developer from Jaipur.
+This is my portfolio. I'm Hardik, a full-stack developer from Jaipur.
 
-A calm, bento-style profile page with:
+What's on it:
 
-- Intro with a live "terminal" status and an *Open to internships* badge
-- **Live GitHub contribution graph**, fetched on every visit (with streaks and active days)
-- **stash.**, the doodled budgeting PWA ([live](https://stash-sigma-bice.vercel.app/) · [code](https://github.com/hardiksh28/Stash))
-- Projects: ApplyJi, FocusForge, Todo CLI
-- Journey timeline, "How I build" steps, toolbox and contact
-- Light and dark themes (toggle in the navbar, remembers your choice, follows the system on first visit)
+- A short intro, plus a little terminal line that says what I'm up to
+- My **GitHub contribution graph**, pulled live on every visit, with streaks and active days
+- **stash.**, the doodle-style budgeting app I built ([try it](https://stash-sigma-bice.vercel.app/) or [see the code](https://github.com/hardiksh28/Stash))
+- My projects: **MergeMate** ([live](https://mergemate-teal.vercel.app/)), ApplyJi, FocusForge and Todo CLI
+- A timeline, how I like to build things, my toolbox and a way to reach me
+- Light and dark mode. The switch is in the top right, and it remembers what you picked
 
-Layout inspired by the "Maya Lind Profile" bento template on motionsites.ai.
+The layout is inspired by the "Maya Lind Profile" bento template on motionsites.ai.
 
 ## Stack
 
-React 19 · Vite · TypeScript · plain CSS · lucide-react · PostHog + Vercel Analytics + GA
+React 19, Vite, TypeScript, plain CSS and lucide-react icons. PostHog, Vercel Analytics and Google Analytics for stats.
 
-## Run locally
+## Run it locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-All content lives in `src/data.ts`. Edit it to update projects, timeline or links.
+All the text lives in `src/data.ts`, so that's the file to edit when something changes.
 
-Deployed on Vercel: every push to `main` goes live at https://hardiksharma.in.
+It's hosted on Vercel. Every push to `main` goes live at https://hardiksharma.in.

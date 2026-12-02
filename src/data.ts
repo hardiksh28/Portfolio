@@ -1,10 +1,6 @@
 export const PROFILE = {
   name: "Hardik Sharma",
   first: "Hardik",
-  role: "Full-Stack Developer",
-  building: "ApplyJi",
-  previously: "Photography Head at Maverick Club",
-  bio: "B.Tech CS student at JECRC, Jaipur. I ship full-stack products solo, from the database schema and auth to billing and the last pixel.",
   email: "hardik9462@gmail.com",
   github: "https://github.com/hardiksh28",
   githubUser: "hardiksh28",
@@ -15,30 +11,25 @@ export const PROFILE = {
 };
 
 export const TERMINAL_LINES = [
-  "building ApplyJi",
+  "building MergeMate",
   "shipping stash.",
-  "open to remote internships",
-  "writing production-ready MERN",
+  "looking for a remote internship",
+  "fixing one more bug before bed",
   "git push origin main",
 ];
 
 export const TIMELINE = [
-  { title: "ApplyJi — founder & solo dev", years: "2026 – now" },
-  { title: "stash. — shipped", years: "2026" },
-  { title: "FocusForge — full-stack build", years: "2026" },
-  { title: "Photography Head, Maverick Club", years: "2023 – 2025" },
-  { title: "B.Tech CSE, JECRC", years: "2023 – 2027" },
-  { title: "Todo CLI — Node.js tool", years: "First build" },
+  { title: "Building MergeMate", years: "2026 - now" },
+  { title: "Building ApplyJi", years: "2026 - now" },
+  { title: "Shipped stash.", years: "2026" },
+  { title: "Built FocusForge", years: "2026" },
+  { title: "Photography Head, Maverick Club", years: "2023 - 2025" },
+  { title: "B.Tech CSE at JECRC", years: "2023 - 2027" },
 ];
 
 export const STASH = {
-  name: "stash.",
-  tagline: "How much can I spend today?",
-  description:
-    "A budgeting app that works like a doodled notebook. It gives you one number: what's safe to spend today, with bills and savings already covered. It runs as an installable app, works offline, and keeps your data on your phone.",
   url: "https://stash-sigma-bice.vercel.app/",
   repo: "https://github.com/hardiksh28/Stash",
-  features: ["Safe-to-spend daily", "Reality check", "Offline PWA", "₹ $ € £"],
 };
 
 export type Project = {
@@ -48,46 +39,58 @@ export type Project = {
   description: string;
   tech: string[];
   url?: string;
-  highlights: string[];
+  repo?: string;
+  highlights?: string[];
 };
 
 export const PROJECTS: Project[] = [
   {
+    id: "mergemate",
+    title: "MergeMate",
+    kicker: "Open source helper",
+    url: "https://mergemate-teal.vercel.app/",
+    repo: "https://github.com/hardiksh28/MergeMate",
+    description:
+      "Getting your first open source PR merged is weirdly hard, so I built a mate for it. It finds issues that fit your skills, explains the code in plain English and helps you prep a fix that you write and approve. Every merged PR lands on a public profile you can send to recruiters.",
+    tech: ["Next.js", "React", "TypeScript", "Groq", "GitHub OAuth", "Supabase"],
+    highlights: [
+      "Matches you with issues from active repos using your GitHub, your resume and your level",
+      "You sign in with GitHub and PRs open from your own fork, as drafts by default",
+      "Reads each repo's CONTRIBUTING.md and tidies your PR title and body to match it",
+      "Gives you interview prep for every PR: a quick pitch, a STAR story and likely questions",
+    ],
+  },
+  {
     id: "applyji",
     title: "ApplyJi",
-    kicker: "SaaS · built solo",
+    kicker: "Job tracker SaaS",
     url: "https://applyji.online",
     description:
-      "A free job-application tracker that kills the spreadsheet: Kanban board, a Chrome extension, and AI Gmail sync that moves cards for you.",
+      "My job hunt spreadsheet was a mess, so I replaced it. ApplyJi is a free tracker with a Kanban board, a Chrome extension and Gmail sync that moves your cards when an interview or rejection email shows up.",
     tech: ["Next.js 14", "Supabase", "PostgreSQL", "Claude AI", "Chrome MV3", "Lemon Squeezy"],
     highlights: [
-      "Multi-tenant Postgres with Row Level Security, audit trails and pg_cron cleanup",
-      "Chrome extension flags already-applied jobs on LinkedIn, Indeed, Greenhouse & Lever",
-      "Claude parses Gmail server-side to detect interviews, offers and rejections",
-      "Idempotent billing webhooks, trials and automatic sales tax",
+      "Postgres on Supabase with row level security, audit trails and scheduled cleanup",
+      "The Chrome extension tells you if you already applied, on LinkedIn, Indeed, Greenhouse and Lever",
+      "Claude reads job emails on the server and spots interviews, offers and rejections",
+      "Billing runs on Lemon Squeezy, with trials, safe webhooks and sales tax sorted",
     ],
   },
   {
     id: "focusforge",
     title: "FocusForge",
-    kicker: "MERN · gamified focus",
+    kicker: "Gamified focus app",
     url: "https://focus-forge-rose.vercel.app/",
     description:
-      "Turns tasks into quests and enforces focus with an anti-cheat Pomodoro timer and live leaderboards.",
+      "Turns your to-do list into quests and keeps you honest with a Pomodoro timer you can't cheat. There's a live leaderboard too, if a bit of competition helps you focus.",
     tech: ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind"],
-    highlights: [
-      "JWT auth with strict server-side validation of tracked time",
-      "MongoDB schema tuned for real-time leaderboard aggregations",
-    ],
   },
   {
     id: "todocli",
     title: "Todo CLI",
-    kicker: "Node.js · terminal",
+    kicker: "Terminal tool",
     description:
-      "A command-driven task manager for the terminal with a storage layer that can swap JSON for a database.",
+      "My first proper Node.js tool. A small task manager for the terminal, written so the storage can move from a JSON file to a real database later without touching any of the commands.",
     tech: ["Node.js", "Commander.js", "Async File I/O"],
-    highlights: ["Modular commands with scalable argument parsing", "Storage abstraction for future databases"],
   },
 ];
 
@@ -95,28 +98,28 @@ export const STEPS = [
   {
     n: "01",
     title: "Find the pain",
-    body: "I start from a real frustration, mine or a user's, and write down the one thing the product must do well.",
+    body: "I start with something that bugs me or someone I know, and write down the one job the product has to do really well.",
   },
   {
     n: "02",
-    title: "Model the data",
-    body: "Schema, auth and security rules come first: Row Level Security, JWT, and validation on the server, never only in the UI.",
+    title: "Get the data right",
+    body: "Schema, auth and security come first. I check things on the server, not only in the UI, so nothing falls apart later.",
   },
   {
     n: "03",
-    title: "Ship the slice",
-    body: "One working path from end to end, deployed early, then polished pixel by pixel without a component library.",
+    title: "Ship a thin slice",
+    body: "I get one flow working end to end and put it online early. Then I keep polishing until it feels right to use.",
   },
   {
     n: "04",
-    title: "Measure & iterate",
-    body: "Analytics, feedback and quick fixes. Real users decide what gets built next, not my to-do list.",
+    title: "Watch and improve",
+    body: "I look at the analytics and talk to the people using it. What they actually do decides what I build next.",
   },
 ];
 
 export const SKILLS = [
   { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML / CSS"] },
-  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT Auth", "Webhooks"] },
+  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT Auth", "Webhooks", "GitHub API"] },
   { group: "Data", items: ["PostgreSQL", "Supabase", "MongoDB", "Mongoose"] },
-  { group: "Tooling", items: ["Git", "Vercel", "Postman", "PostHog", "Chrome Extensions", "Claude API"] },
+  { group: "Tooling", items: ["Git", "Vercel", "Postman", "PostHog", "Chrome Extensions", "LLM APIs"] },
 ];

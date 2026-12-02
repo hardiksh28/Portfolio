@@ -11,7 +11,7 @@ export const PROFILE = {
 };
 
 export const TERMINAL_LINES = [
-  "building MergeMate",
+  "shipping something new",
   "shipping stash.",
   "looking for a remote internship",
   "fixing one more bug before bed",

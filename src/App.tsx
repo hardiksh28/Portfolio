@@ -194,14 +194,11 @@ function Intro() {
       <div className="intro-copy">
         <h1 className="headline rise" style={{ ["--i" as string]: 2 }}>
           Hi, I’m {PROFILE.name}. I build full-stack products, and right now I’m working on{" "}
-          <a href="https://mergemate-teal.vercel.app/" target="_blank" rel="noreferrer" className="hl-link">
-            MergeMate
-          </a>
-          .<span className="muted"> I also used to run the photo team at Maverick Club.</span>
+          <span className="hl-link">myself</span>, one shipped idea at a time.<span className="muted"> I also used to run the photo team at Maverick Club.</span>
         </h1>
         <p className="bio rise" style={{ ["--i" as string]: 3 }}>
           I’m a CS student at JECRC in Jaipur. I love taking an idea from an empty folder to something people
-          actually use, so I usually end up doing the database, the auth, the payments and the pixels myself.
+          actually use, so I usually end up handling the database, the auth, the payments and the pixels on my own.
         </p>
         <div className="intro-row rise" style={{ ["--i" as string]: 4 }}>
           <TerminalPill />

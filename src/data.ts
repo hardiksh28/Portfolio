@@ -42,6 +42,7 @@ export type Project = {
   url?: string;
   repo?: string;
   highlights?: string[];
+  extra?: { label: string; url: string };
 };
 
 export const PROJECTS: Project[] = [
@@ -51,14 +52,17 @@ export const PROJECTS: Project[] = [
     kicker: "AI video maker",
     url: "https://stick-reel-khaki.vercel.app/",
     repo: "https://github.com/hardiksh28/StickReel",
+    extra: { label: "Templates", url: "https://stick-reel-khaki.vercel.app/templates/" },
     description:
-      "Type one line and get a stickman explainer video back, with a script, a voice, word-by-word captions and a 1080p MP4 ready for Reels or Shorts. Most AI video tools want a monthly plan, so I made this one free and built it to run right in your browser. No account needed.",
+      "Type one topic and StickReel writes the script, voices it, animates the stick figures and adds word-by-word captions. You get a 1080p MP4 for Reels, Shorts or TikTok, plus a thumbnail and subtitles. It's free, there's no sign-up, and the whole video is made in your browser, so nothing gets uploaded.",
     tech: ["JavaScript", "Canvas", "WebCodecs", "Kokoro TTS", "Whisper", "Gemini API", "Cloudflare Workers", "Dodo Payments"],
     highlights: [
-      "Draws, voices and encodes the whole video on your device, so it costs almost nothing to run",
+      "Six formats to start from: Explainer, Story time, A vs B, Myth vs fact, Top 5 and Quiz",
+      "Three looks: Chalkboard for lessons, Paper Doodle for stories and Neon Night for tech and money",
       "18 voices: six run offline on your device, and twelve more speak Hindi, English and 100+ languages",
-      "Upload your own ElevenLabs voiceover and Whisper times every scene and caption to it",
-      "Quiz and poll scenes, plus playable links where viewers tap answers and get a score",
+      "Add your own images, or let the AI pick free logos and photos for each scene, with credits handled",
+      "Upload an ElevenLabs voiceover and every scene and caption gets timed to your words",
+      "Quiz and poll scenes, plus playable links where viewers tap answers and see their score",
     ],
   },
   {

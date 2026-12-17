@@ -606,7 +606,17 @@ function StepsCard() {
 /* row 3: projects                                                     */
 /* ------------------------------------------------------------------ */
 
-function ProjectLinks({ url, repo, id }: { url?: string; repo?: string; id: string }) {
+function ProjectLinks({
+  url,
+  repo,
+  extra,
+  id,
+}: {
+  url?: string;
+  repo?: string;
+  extra?: { label: string; url: string };
+  id: string;
+}) {
   if (!url) return <span className="proj-soon">CLI · runs locally</span>;
   return (
     <div className="proj-btns">
@@ -622,6 +632,11 @@ function ProjectLinks({ url, repo, id }: { url?: string; repo?: string; id: stri
       {repo && (
         <a className="btn-ghost" href={repo} target="_blank" rel="noreferrer">
           <Github size={14} /> Code
+        </a>
+      )}
+      {extra && (
+        <a className="btn-ghost" href={extra.url} target="_blank" rel="noreferrer">
+          {extra.label} <ArrowUpRight size={14} />
         </a>
       )}
     </div>
@@ -647,6 +662,7 @@ function StickReelPreview() {
             <path className="arm-l" d="M30 32l-13 10" />
             <path className="arm-r" d="M30 32l14-12" />
           </svg>
+          {k === 2 && <span className="reel-sticker">₹</span>}
           {k === 1 && (
             <div className="reel-cap">
               {REEL_WORDS.map((word, i) => (
@@ -805,7 +821,7 @@ function ProjectCard({
         ))}
       </div>
       <div className="proj-foot">
-        <ProjectLinks url={p.url} repo={p.repo} id={p.id} />
+        <ProjectLinks url={p.url} repo={p.repo} extra={p.extra} id={p.id} />
       </div>
     </Card>
   );

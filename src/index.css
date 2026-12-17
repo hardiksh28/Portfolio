@@ -1454,6 +1454,39 @@ rect.gh-cell:hover {
   color: var(--orange);
 }
 
+.reel-sticker {
+  position: absolute;
+  top: 16%;
+  right: 12%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #ffe14d;
+  color: #1e1c1a;
+  font-weight: 800;
+  font-size: 16px;
+  border: 2px solid #fff;
+  transform: rotate(10deg);
+  box-shadow: 0 0 10px rgba(79, 243, 230, 0.5);
+  animation: pop 2.4s ease-in-out infinite;
+}
+
+@keyframes pop {
+  0%,
+  100% {
+    transform: rotate(10deg) scale(1);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.08);
+  }
+}
+
+.proj-btns {
+  flex-wrap: wrap;
+}
+
 .reel-tag {
   position: absolute;
   left: 50%;
@@ -1467,7 +1500,40 @@ rect.gh-cell:hover {
   white-space: nowrap;
 }
 
-.reel-paper .reel-tag {
+.reel-paper .reel-sticker {
+  position: absolute;
+  top: 16%;
+  right: 12%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #ffe14d;
+  color: #1e1c1a;
+  font-weight: 800;
+  font-size: 16px;
+  border: 2px solid #fff;
+  transform: rotate(10deg);
+  box-shadow: 0 0 10px rgba(79, 243, 230, 0.5);
+  animation: pop 2.4s ease-in-out infinite;
+}
+
+@keyframes pop {
+  0%,
+  100% {
+    transform: rotate(10deg) scale(1);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.08);
+  }
+}
+
+.proj-btns {
+  flex-wrap: wrap;
+}
+
+.reel-tag {
   background: rgba(30, 28, 26, 0.75);
 }
 

@@ -1185,6 +1185,7 @@ rect.gh-cell:hover {
 
 .proj-visual {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   height: 150px;
   margin: 12px 0 16px;
@@ -1308,6 +1309,166 @@ rect.gh-cell:hover {
 .btn-ghost:hover {
   color: var(--orange);
   border-color: var(--orange);
+}
+
+/* featured project */
+.c-proj.is-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto 1fr auto auto;
+  column-gap: 28px;
+}
+
+.is-featured > .card-head,
+.is-featured > .proj-title,
+.is-featured > .proj-desc,
+.is-featured > .proj-hl,
+.is-featured > .tags,
+.is-featured > .proj-foot {
+  grid-column: 2;
+}
+
+.is-featured > .proj-visual {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  height: auto;
+  min-height: 330px;
+  margin: 0;
+}
+
+.is-featured > .proj-title {
+  margin-top: 16px;
+  font-size: 30px;
+}
+
+.new-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* stickreel preview */
+.reel-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+}
+
+.reel-phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-hover);
+  transform: translateY(calc((var(--k) - 1) * -10px)) rotate(calc((var(--k) - 1) * 5deg));
+}
+
+.reel-phone:nth-child(2) {
+  width: 138px;
+  z-index: 1;
+  transform: none;
+}
+
+.reel-chalk {
+  background: #2f3b33;
+  color: #f2f0e6;
+}
+
+.reel-paper {
+  background: #fbf7ee;
+  color: #1e1c1a;
+  background-image: repeating-linear-gradient(transparent 0 15px, rgba(80, 110, 200, 0.14) 15px 16px);
+}
+
+.reel-neon {
+  background: #120f22;
+  color: #4ff3e6;
+}
+
+.reel-neon .stick {
+  filter: drop-shadow(0 0 4px #4ff3e6);
+}
+
+.stick {
+  width: 52%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stick .arm-r {
+  transform-origin: 30px 32px;
+  animation: wave 1.1s ease-in-out infinite alternate;
+}
+
+.stick .arm-l {
+  transform-origin: 30px 32px;
+  animation: wave 1.6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes wave {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+.reel-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 12px;
+  padding: 0 8px;
+  font-family: var(--doodle);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.reel-cap span {
+  opacity: 0.25;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.reel-cap span.said {
+  opacity: 1;
+}
+
+.reel-cap span.on {
+  opacity: 1;
+  color: var(--orange);
+}
+
+.reel-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+
+.reel-paper .reel-tag {
+  background: rgba(30, 28, 26, 0.75);
 }
 
 /* pull request preview */
@@ -1776,6 +1937,20 @@ rect.gh-cell:hover {
   .row-3b,
   .row-4 {
     grid-template-columns: 1fr;
+  }
+  .c-proj.is-featured {
+    display: flex;
+  }
+  .is-featured > .proj-visual {
+    min-height: 0;
+    margin: 12px 0 16px;
+    order: 0;
+  }
+  .reel-phone {
+    width: 84px;
+  }
+  .reel-phone:nth-child(2) {
+    width: 104px;
   }
   .c-timeline {
     min-height: 260px;

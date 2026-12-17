@@ -19,6 +19,7 @@ export const TERMINAL_LINES = [
 ];
 
 export const TIMELINE = [
+  { title: "Built StickReel", years: "2026" },
   { title: "Building MergeMate", years: "2026 - now" },
   { title: "Building ApplyJi", years: "2026 - now" },
   { title: "Shipped stash.", years: "2026" },
@@ -44,6 +45,22 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    id: "stickreel",
+    title: "StickReel",
+    kicker: "AI video maker",
+    url: "https://stick-reel-khaki.vercel.app/",
+    repo: "https://github.com/hardiksh28/StickReel",
+    description:
+      "Type one line and get a stickman explainer video back, with a script, a voice, word-by-word captions and a 1080p MP4 ready for Reels or Shorts. Most AI video tools want a monthly plan, so I made this one free and built it to run right in your browser. No account needed.",
+    tech: ["JavaScript", "Canvas", "WebCodecs", "Kokoro TTS", "Whisper", "Gemini API", "Cloudflare Workers", "Dodo Payments"],
+    highlights: [
+      "Draws, voices and encodes the whole video on your device, so it costs almost nothing to run",
+      "18 voices: six run offline on your device, and twelve more speak Hindi, English and 100+ languages",
+      "Upload your own ElevenLabs voiceover and Whisper times every scene and caption to it",
+      "Quiz and poll scenes, plus playable links where viewers tap answers and get a score",
+    ],
+  },
   {
     id: "mergemate",
     title: "MergeMate",

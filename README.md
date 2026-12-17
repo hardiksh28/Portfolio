@@ -7,7 +7,7 @@ What's on it:
 - A short intro, plus a little terminal line that says what I'm up to
 - My **GitHub contribution graph**, pulled live on every visit, with streaks and active days
 - **stash.**, the doodle-style budgeting app I built ([try it](https://stash-sigma-bice.vercel.app/) or [see the code](https://github.com/hardiksh28/Stash))
-- My projects: **MergeMate** ([live](https://mergemate-teal.vercel.app/)), ApplyJi, FocusForge and Todo CLI
+- My projects: **StickReel** ([live](https://stick-reel-khaki.vercel.app/)), **MergeMate** ([live](https://mergemate-teal.vercel.app/)), ApplyJi, FocusForge and Todo CLI
 - A timeline, how I like to build things, my toolbox and a way to reach me
 - Light and dark mode. The switch is in the top right, and it remembers what you picked
 

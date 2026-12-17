@@ -628,6 +628,41 @@ function ProjectLinks({ url, repo, id }: { url?: string; repo?: string; id: stri
   );
 }
 
+const REEL_WORDS = ["why", "is", "the", "sky", "blue?"];
+
+function StickReelPreview() {
+  const [w, setW] = useState(reducedMotion() ? REEL_WORDS.length - 1 : 0);
+  useEffect(() => {
+    if (reducedMotion()) return;
+    const id = setInterval(() => setW((i) => (i + 1) % (REEL_WORDS.length + 2)), 520);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="reel-stage" aria-hidden="true">
+      {["chalk", "paper", "neon"].map((look, k) => (
+        <div key={look} className={`reel-phone reel-${look}`} style={{ ["--k" as string]: k }}>
+          <svg className="stick" viewBox="0 0 60 90">
+            <circle cx="30" cy="14" r="9" />
+            <path d="M30 23v30M30 53l-11 22M30 53l11 22" />
+            <path className="arm-l" d="M30 32l-13 10" />
+            <path className="arm-r" d="M30 32l14-12" />
+          </svg>
+          {k === 1 && (
+            <div className="reel-cap">
+              {REEL_WORDS.map((word, i) => (
+                <span key={i} className={i === w ? "on" : i < w ? "said" : ""}>
+                  {word}
+                </span>
+              ))}
+            </div>
+          )}
+          <span className="reel-tag">{look === "chalk" ? "Chalkboard" : look === "paper" ? "Paper Doodle" : "Neon Night"}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function PullRequest() {
   return (
     <div className="pr" aria-hidden="true">
@@ -735,11 +770,22 @@ function MiniTerm() {
   );
 }
 
-function ProjectCard({ i, p, visual }: { i: number; p: (typeof PROJECTS)[number]; visual: ReactNode }) {
+function ProjectCard({
+  i,
+  p,
+  visual,
+  featured = false,
+}: {
+  i: number;
+  p: (typeof PROJECTS)[number];
+  visual: ReactNode;
+  featured?: boolean;
+}) {
   return (
-    <Card i={i} className={`c-proj c-${p.id}`}>
+    <Card i={i} className={`c-proj c-${p.id} ${featured ? "is-featured" : ""}`}>
       <div className="card-head">
         <Chip icon={<Layers size={13} />}>{p.kicker}</Chip>
+        {featured && <span className="new-badge">New</span>}
       </div>
       <div className="proj-visual">{visual}</div>
       <h3 className="proj-title">{p.title}</h3>
@@ -847,7 +893,7 @@ function ContactCard() {
 
 export default function App() {
   const [theme, toggle] = useTheme();
-  const [mergemate, applyji, focusforge, todocli] = PROJECTS;
+  const [stickreel, mergemate, applyji, focusforge, todocli] = PROJECTS;
 
   return (
     <div className="page">
@@ -870,6 +916,7 @@ export default function App() {
         <h2 className="section-label rise" id="work" style={{ ["--i" as string]: 11 }}>
           Things I’ve built
         </h2>
+        <ProjectCard i={11} p={stickreel} visual={<StickReelPreview />} featured />
         <div className="grid row-3">
           <ProjectCard i={11} p={mergemate} visual={<PullRequest />} />
           <ProjectCard i={12} p={applyji} visual={<Kanban />} />
